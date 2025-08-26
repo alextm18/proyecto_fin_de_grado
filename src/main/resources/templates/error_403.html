@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	
+	<head th:replace="layaut/layaut :: head"></head>
+	
+	<body>
+	
+		<header th:replace="layaut/layaut :: header"></header>
+
+		<div class="container py-4">
+			
+			<div class="card bg-danger text-white">
+				<div class="card-header">Error: Acceso Denegado!</div>
+				<div class="card-body">
+					<!--
+					Esta es otra manera de conseguir el nombre del usuario con el objeto global httpServletRequest.remoteUser
+					<h5 class="card-title">Lo sentimos <span th:text="${#httpServletRequest.remoteUser}"></span>, No tienes permisos para acceder a este recurso.</h5>
+					-->
+					<!-- De esta manera tambien consegimos el nombre del usuario pero lo hacemos con el objeto authentication de Spring-boot security -->
+					<h5 class="card-title">Lo sentimos <span th:text="${#authentication.name}"></span>, No tienes permisos para acceder a este recurso.</h5>
+					<a th:href="@{/listar}" class="btn btn-outline-light" role="button">Ir a inicio</a>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="layaut/layaut :: footer"></footer>
+		
+		<script type="text/javascript" th:src="@{/js/bootstrap/bootstrap.min.js}"></script>
+	
+	</body>
+	
+</html>
